@@ -89,6 +89,7 @@ func onlyExtras(_ cmds: [[String]], keep base: String) -> [[String]] {
     cmds.filter { c in
         guard c.count >= 2 else { return false }
         if c[0] == "-ordernetworkservices" { return false }
+        if c[0] == "-duplicatenetworkservice" { return true }
         return c[1] != base   // Befehle für den Hauptdienst weglassen
     }
 }
@@ -98,9 +99,20 @@ if let base = prim, CommandLine.arguments.contains("--write") {
     var v = NetConfig(service: base, mode: .manual)
     v.vlan = 77
     v.ip = "10.78.0.5/24"
-    let prof = Profile(name: "CI", networks: [n, v])
+    let vlanDevs = Net.vlanCapableDevices()
+    print("VLAN-fähig:", Net.run(Net.tool, ["-listdevicesthatsupportVLAN"]).output, vlanDevs)
+    let vlanOK = devs[base].map { vlanDevs.contains($0) } ?? false
+    if !vlanOK {
+        do {
+            _ = try Net.plan(Profile(name: "V", networks: [v]), services: svcs, order: order, devices: devs, vlanDevices: vlanDevs)
+            check(false, "VLAN auf nicht fähigem Anschluss wird abgelehnt")
+        } catch {
+            check(error.localizedDescription.contains("unterstützt laut macOS keine VLANs"), "VLAN sauber abgelehnt: \(error.localizedDescription)")
+        }
+    }
+    let prof = Profile(name: "CI", networks: vlanOK ? [n, v] : [n])
     do {
-        let cmds = try Net.plan(prof, services: svcs, order: order, devices: devs)
+        let cmds = try Net.plan(prof, services: svcs, order: order, devices: devs, vlanDevices: vlanDevs)
         print("Plan:"); cmds.forEach { print("  ", $0) }
         sudoRun(onlyExtras(cmds, keep: base))
         let after = Net.services()
@@ -109,8 +121,13 @@ if let base = prim, CommandLine.arguments.contains("--write") {
         check(after.contains(aliasSvc), "Zusatz-IP-Dienst angelegt")
         check(Net.state(of: aliasSvc).ip == "10.77.0.5", "Zusatz-IP gesetzt: \(Net.state(of: aliasSvc))")
         let vlanSvc = v.target
-        check(after.contains(vlanSvc), "VLAN-Dienst »\(vlanSvc)« angelegt")
-        check(Net.state(of: vlanSvc).ip == "10.78.0.5", "VLAN-IP gesetzt: \(Net.state(of: vlanSvc))")
+        if vlanOK {
+            check(after.contains(vlanSvc), "VLAN-Dienst »\(vlanSvc)« angelegt")
+            check(Net.state(of: vlanSvc).ip == "10.78.0.5", "VLAN-IP gesetzt: \(Net.state(of: vlanSvc))")
+        }
+        let st = Net.state(of: aliasSvc)
+        let alias = Profile(name: "A", networks: [Net.makeConfig(service: base, state: Net.state(of: base), aliases: [st])])
+        print("Zusatz-IP als Profil gelesen:", alias.summary)
         print(Net.run(Net.tool, ["-listVLANs"]).output)
         print(Net.run("/sbin/ifconfig", ["-a"]).output)
 

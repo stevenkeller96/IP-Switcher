@@ -296,7 +296,11 @@ final class AppModel: ObservableObject {
             let devs = Net.devices()
             let before = Net.snapshot(for: p, services: svcs, primary: Net.primaryService(devices: devs, order: order))
             let conflicts = source.isUndo ? [] : Net.conflicts(for: p, ownIPs: own)
-            let plan = Result<[[String]], Error>(catching: { try Net.plan(p, services: svcs, order: order, devices: devs) })
+            let needsVLAN = p.networks.contains { $0.vlan > 0 && !svcs.contains($0.target) }
+            let vlanDevs = needsVLAN ? Net.vlanCapableDevices() : nil
+            let plan = Result<[[String]], Error>(catching: {
+                try Net.plan(p, services: svcs, order: order, devices: devs, vlanDevices: vlanDevs)
+            })
 
             DispatchQueue.main.async {
                 let cmds: [[String]]

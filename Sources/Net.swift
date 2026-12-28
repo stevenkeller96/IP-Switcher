@@ -367,8 +367,16 @@ enum Net {
         return snap
     }
 
+    /// Schnittstellen, auf denen macOS VLANs anlegen kann
+    static func vlanCapableDevices() -> Set<String> {
+        let out = run(tool, ["-listdevicesthatsupportVLAN"]).output
+        let words = out.components(separatedBy: CharacterSet.alphanumerics.inverted).filter { !$0.isEmpty }
+        return Set(words)
+    }
+
     /// Alle networksetup-Aufrufe, die ein Profil braucht
-    static func plan(_ p: Profile, services: [String], order: [String], devices: [String: String]) throws -> [[String]] {
+    static func plan(_ p: Profile, services: [String], order: [String], devices: [String: String],
+                     vlanDevices: Set<String>? = nil) throws -> [[String]] {
         var c: [[String]] = []
         var created: [String] = []
         var removed = Set<String>()
@@ -380,6 +388,9 @@ enum Net {
             if n.vlan > 0 && !known.contains(t) {
                 guard let dev = devices[n.service], !dev.isEmpty else {
                     throw PlanError("Für »\(n.service)« wurde keine Schnittstelle gefunden – ist der Adapter eingesteckt?")
+                }
+                if let capable = vlanDevices, !capable.contains(dev) {
+                    throw PlanError("»\(n.service)« (\(dev)) unterstützt laut macOS keine VLANs. Manche USB- und Thunderbolt-Adapter können das nicht – bitte einen anderen Anschluss wählen.")
                 }
                 c.append(["-createVLAN", t, dev, String(n.vlan)])
                 created.append(t)
