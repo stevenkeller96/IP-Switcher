@@ -1,0 +1,106 @@
+== Selbsttest kompilieren
+== Selbsttest ausführen
+OK   normalizeMask /16
+OK   normalizeMask 24
+OK   normalizeMask leer
+OK   prefixLength /24
+OK   prefixLength /16
+OK   prefixLength ungültig
+OK   prefixLength /32
+OK   splitCIDR
+OK   hostRange /24
+OK   hostRange /16 begrenzt
+OK   sameSubnet
+OK   aliasInfo
+OK   aliasInfo normaler Dienst
+OK   normalizeMAC
+OK   speedText 1G: 1 Gbit/s, Vollduplex
+OK   speedText 2.5G: 2.5 Gbit/s, Vollduplex
+OK   speedText 100M: 100 Mbit/s, Halbduplex
+OK   altes Format übernommen
+OK   Export/Import Rundlauf
+Dienste: ["Ethernet"]
+Reihenfolge: ["Ethernet"]
+Geräte: ["Ethernet": "en0"]
+OK   Dienste gelesen
+OK   Reihenfolge enthält alle Dienste
+Primär: Ethernet
+OK   Primärdienst erkannt
+Zustand Ethernet: NetState(mode: Optional(selftest.IPMode.dhcp), ip: "192.168.64.12", subnet: "255.255.255.0", router: "192.168.64.1", dns: [], search: [])
+Link XHC7: aktiv=false media= speed= mac=
+Link en0: aktiv=true media=autoselect <full-duplex,flow-control> speed= mac=22:08:48:89:1B:22
+Link gif0: aktiv=false media= speed= mac=
+Link lo0: aktiv=true media= speed= mac=
+Link stf0: aktiv=false media= speed= mac=
+Link utun0: aktiv=true media= speed= mac=
+Link utun1: aktiv=true media= speed= mac=
+Link utun2: aktiv=true media= speed= mac=
+Link utun3: aktiv=true media= speed= mac=
+OK   Link des Primärdienstes aktiv
+ARP: ["192.168.64.1": selftest.ArpEntry(mac: "16:9D:99:28:A7:64", device: "en0"), "224.0.0.251": selftest.ArpEntry(mac: "01:00:5E:00:00:FB", device: "en0")]
+OK   Herstellerliste geladen
+Hersteller 00:1D:C1 → Audinate Pty L
+Hersteller 00:0E:DD → Shure Incorporated
+Sweep: 1 antworten von 254 in 10 s: ["192.168.64.12"]
+OK   Sweep lief
+VLAN-fähig: 
+ []
+OK   VLAN sauber abgelehnt: »Ethernet« (en0) unterstützt laut macOS keine VLANs. Manche USB- und Thunderbolt-Adapter können das nicht – bitte einen anderen Anschluss wählen.
+Plan:
+   ["-setdhcp", "Ethernet"]
+   ["-setdnsservers", "Ethernet", "Empty"]
+   ["-setsearchdomains", "Ethernet", "Empty"]
+   ["-duplicatenetworkservice", "Ethernet", "Ethernet (IP Switcher #2)"]
+   ["-setnetworkserviceenabled", "Ethernet (IP Switcher #2)", "on"]
+   ["-setmanual", "Ethernet (IP Switcher #2)", "10.77.0.5", "255.255.255.0"]
+   ["-setdnsservers", "Ethernet (IP Switcher #2)", "Empty"]
+$ networksetup -duplicatenetworkservice Ethernet Ethernet (IP Switcher #2) → 0 
+$ networksetup -setnetworkserviceenabled Ethernet (IP Switcher #2) on → 0 
+$ networksetup -setmanual Ethernet (IP Switcher #2) 10.77.0.5 255.255.255.0 → 0 
+$ networksetup -setdnsservers Ethernet (IP Switcher #2) Empty → 0 
+Dienste danach: ["Ethernet", "Ethernet (IP Switcher #2)"]
+OK   Zusatz-IP-Dienst angelegt
+OK   Zusatz-IP gesetzt: NetState(mode: Optional(selftest.IPMode.manual), ip: "10.77.0.5", subnet: "255.255.255.0", router: "", dns: [], search: [])
+Zusatz-IP als Profil gelesen: Ethernet · DHCP +1 IP
+There are no VLANs currently configured on this system.
+
+lo0: flags=8049<UP,LOOPBACK,RUNNING,MULTICAST> mtu 16384
+	options=1203<RXCSUM,TXCSUM,TXSTATUS,SW_TIMESTAMP>
+	inet 127.0.0.1 netmask 0xff000000
+	inet6 ::1 prefixlen 128 
+	inet6 fe80::1%lo0 prefixlen 64 scopeid 0x1 
+	nd6 options=201<PERFORMNUD,DAD>
+gif0: flags=8010<POINTOPOINT,MULTICAST> mtu 1280
+stf0: flags=0<> mtu 1280
+XHC7: flags=0<> mtu 0
+en0: flags=8863<UP,BROADCAST,SMART,RUNNING,SIMPLEX,MULTICAST> mtu 1500
+	options=403<RXCSUM,TXCSUM,CHANNEL_IO>
+	ether 22:08:48:89:1b:22
+	inet6 fe80::1408:e6b9:8499:5c9d%en0 prefixlen 64 secured scopeid 0x5 
+	inet 192.168.64.12 netmask 0xffffff00 broadcast 192.168.64.255
+	inet 10.77.0.5 netmask 0xffffff00 broadcast 10.77.0.255
+	nd6 options=201<PERFORMNUD,DAD>
+	media: autoselect <full-duplex,flow-control>
+	status: active
+utun0: flags=8051<UP,POINTOPOINT,RUNNING,MULTICAST> mtu 1500
+	inet6 fe80::7d0b:204b:c7f4:a791%utun0 prefixlen 64 scopeid 0x6 
+	nd6 options=201<PERFORMNUD,DAD>
+utun1: flags=8051<UP,POINTOPOINT,RUNNING,MULTICAST> mtu 1380
+	inet6 fe80::5410:3737:2a31:ab45%utun1 prefixlen 64 scopeid 0x7 
+	nd6 options=201<PERFORMNUD,DAD>
+utun2: flags=8051<UP,POINTOPOINT,RUNNING,MULTICAST> mtu 2000
+	inet6 fe80::2508:228d:8b60:2213%utun2 prefixlen 64 scopeid 0x8 
+	nd6 options=201<PERFORMNUD,DAD>
+utun3: flags=8051<UP,POINTOPOINT,RUNNING,MULTICAST> mtu 1000
+	inet6 fe80::ce81:b1c:bd2c:69e%utun3 prefixlen 64 scopeid 0x9 
+	nd6 options=201<PERFORMNUD,DAD>
+
+$ networksetup -removenetworkservice Ethernet (IP Switcher #2) → 0 
+OK   Zusatz-IP-Dienst wieder entfernt
+$ networksetup -deleteVLAN Ethernet VLAN 77 en0 77 → 4 Could not find VLAN named Ethernet VLAN 77.
+** Error: The parameters were not valid.
+Dienste am Ende: ["Ethernet"]
+
+ALLE TESTS OK
+== App kurz starten (Absturz-Check + Bildschirmfoto)
+OK   App läuft nach 10 s noch

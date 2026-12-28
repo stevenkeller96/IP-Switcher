@@ -1,0 +1,6 @@
+dist/IP Switcher.app/Contents/Info.plist: OK
+== swiftc arm64
+== swiftc x86_64
+dist/IP Switcher.app: valid on disk
+dist/IP Switcher.app: satisfies its Designated Requirement
+== fertig: dist/IP-Switcher.zip
