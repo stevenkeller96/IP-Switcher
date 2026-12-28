@@ -5,7 +5,7 @@ cd "$(dirname "$0")/.."
 mkdir -p out
 
 echo "== Selbsttest kompilieren"
-xcrun swiftc -Onone Sources/Model.swift Sources/Net.swift Sources/Vendors.swift ci/SelfTest.swift -o selftest || exit 1
+xcrun swiftc -Onone Sources/Model.swift Sources/Net.swift Sources/Vendors.swift ci/main.swift -o selftest || exit 1
 
 echo "== Selbsttest ausführen"
 ./selftest --write
