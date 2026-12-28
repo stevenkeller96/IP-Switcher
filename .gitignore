@@ -1,0 +1,5 @@
+dist/
+selftest
+out/
+result/
+*.log

@@ -1,0 +1,42 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: App bauen
+        id: build
+        continue-on-error: true
+        run: |
+          chmod +x build.sh ci/selftest.sh
+          ./build.sh 2>&1 | tee build.log
+
+      - name: Selbsttest
+        id: test
+        continue-on-error: true
+        run: ./ci/selftest.sh 2>&1 | tee selftest.log
+
+      - name: Ergebnis in den Branch "build" legen
+        if: always()
+        run: |
+          mkdir -p result
+          cp build.log selftest.log result/ 2>/dev/null || true
+          cp out/* result/ 2>/dev/null || true
+          [ -f dist/IP-Switcher.zip ] && cp dist/IP-Switcher.zip result/
+          echo "${{ github.sha }} build=${{ steps.build.outcome }} test=${{ steps.test.outcome }}" > result/STATUS
+          cd result
+          git init -q
+          git checkout -q -b build
+          git add -A
+          git -c user.name=ci -c user.email=ci@localhost commit -qm "build ${{ github.sha }}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" build

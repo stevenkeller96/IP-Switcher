@@ -1,0 +1,37 @@
+IP Switcher 2.0 – Netzwerkprofile aus der Menüleiste umschalten
+================================================================
+
+INSTALLIEREN
+1. »IP Switcher.app« in den Ordner Programme ziehen.
+2. Beim ersten Öffnen meldet macOS, dass die App nicht verifiziert ist:
+   Systemeinstellungen → Datenschutz & Sicherheit → ganz unten »Trotzdem öffnen«.
+   (Das ist nur einmal nötig.)
+3. Oben rechts erscheint ein Netzwerk-Symbol, das Fenster öffnet sich automatisch.
+
+PROFILE
+• Ein Profil kann mehrere Netze gleichzeitig setzen, z.B. Kabel mit fester IP
+  fürs Show-Netz und WLAN mit DHCP fürs Internet (»Internet über« wählen).
+• Zusätzliche IP auf demselben Kabel (z.B. Dante 169.254.x.x + Management-Netz).
+• VLAN: Schalter »VLAN« im Netzwerk einschalten und Tag eintragen.
+• IP auch als 10.0.0.5/16 eingeben, Subnetz auch als /24.
+• »Freie IP« sucht die nächste unbelegte Adresse.
+• Gruppen (z.B. pro Projekt oder Venue) im Feld »Gruppe«.
+
+SICHERHEIT
+• Vor dem Umschalten prüft IP Switcher, ob die Adresse schon belegt ist.
+• »Zurück« stellt die Einstellung von vor dem letzten Umschalten wieder her.
+
+AUTOMATISCH
+• Pro Profil: »Wenn Kabel verbunden an …« und/oder »Im WLAN …«.
+• Im Menü »Automatisch umschalten« ein- oder ausschalten.
+• Für WLAN-Namen fragt macOS einmal nach den Ortungsdiensten (nötig, damit
+  macOS den WLAN-Namen herausgibt).
+
+NETZ-SCAN
+• Zeigt alle Geräte im aktuellen Netz mit IP, MAC und Hersteller.
+
+TEILEN
+• »Mehr« (…) → Exportieren / Importieren. Die .ipswitcher-Datei kann per
+  Doppelklick auf einem anderen Mac importiert werden.
+
+Gespeichert unter: ~/Library/Application Support/IP Switcher/

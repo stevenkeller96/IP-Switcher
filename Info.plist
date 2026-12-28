@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleName</key>
+	<string>IP Switcher</string>
+	<key>CFBundleDisplayName</key>
+	<string>IP Switcher</string>
+	<key>CFBundleIdentifier</key>
+	<string>local.ipswitcher.app</string>
+	<key>CFBundleExecutable</key>
+	<string>IPSwitcher</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>2.0</string>
+	<key>CFBundleVersion</key>
+	<string>2</string>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>de</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>13.0</string>
+	<key>LSUIElement</key>
+	<true/>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.utilities</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSLocationUsageDescription</key>
+	<string>IP Switcher braucht den Ortungsdienst nur, damit macOS den Namen des WLANs freigibt – für das automatische Umschalten nach WLAN-Name.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>IP Switcher braucht den Ortungsdienst nur, damit macOS den Namen des WLANs freigibt – für das automatische Umschalten nach WLAN-Name.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>IP Switcher prüft vor dem Umschalten, ob eine IP-Adresse schon belegt ist, und sucht beim Netz-Scan nach Geräten im lokalen Netz.</string>
+	<key>UTExportedTypeDeclarations</key>
+	<array>
+		<dict>
+			<key>UTTypeIdentifier</key>
+			<string>local.ipswitcher.profiles</string>
+			<key>UTTypeDescription</key>
+			<string>IP-Switcher-Profile</string>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.json</string>
+			</array>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>ipswitcher</string>
+				</array>
+			</dict>
+		</dict>
+	</array>
+	<key>CFBundleDocumentTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>IP-Switcher-Profile</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSHandlerRank</key>
+			<string>Owner</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>local.ipswitcher.profiles</string>
+			</array>
+		</dict>
+	</array>
+</dict>
+</plist>
